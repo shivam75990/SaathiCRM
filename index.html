@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaathiCRM - Customer Relationship Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- ======================== SIDEBAR ======================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-mark">S</div>
+        <div class="logo-text">
+          <span class="logo-name">SaathiCRM</span>
+          <span class="logo-tag">Business Suite</span>
+        </div>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <ul>
+        <li class="nav-item active" data-section="dashboard">
+          <i class="fas fa-th-large"></i><span>Dashboard</span>
+        </li>
+        <li class="nav-item" data-section="customers">
+          <i class="fas fa-users"></i><span>Customers</span>
+          <span class="nav-badge" id="navCustomerCount">0</span>
+        </li>
+        <li class="nav-item" data-section="analytics">
+          <i class="fas fa-chart-bar"></i><span>Analytics</span>
+        </li>
+        <li class="nav-item" data-section="profile">
+          <i class="fas fa-user-circle"></i><span>Customer Profile</span>
+        </li>
+      </ul>
+      <div class="nav-section-label">System</div>
+      <ul>
+        <li class="nav-item" data-section="settings">
+          <i class="fas fa-cog"></i><span>Settings</span>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar-wrap">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rajesh" alt="Admin" class="user-avatar" />
+          <span class="online-dot"></span>
+        </div>
+        <div class="user-details">
+          <span class="user-name">Rajesh Kumar</span>
+          <span class="user-role">Sales Manager</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================== OVERLAY ======================== -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ======================== MAIN CONTENT ======================== -->
+  <div class="main-content" id="mainContent">
+    <!-- ======================== TOP NAV ======================== -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="breadcrumb" id="breadcrumb">
+          <span>Dashboard</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box" id="globalSearchBox">
+          <i class="fas fa-search"></i>
+          <input type="text" id="globalSearch" placeholder="Search customers..." autocomplete="off" />
+          <kbd class="search-kbd">Ctrl+K</kbd>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="icon-btn notification-btn" id="notifBtn" aria-label="Notifications">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge" id="notifBadge">0</span>
+        </button>
+        <div class="topbar-date" id="topbarDate"></div>
+      </div>
+    </header>
+
+    <!-- ======================== SECTIONS ======================== -->
+
+    <!-- ===== DASHBOARD SECTION ===== -->
+    <section class="content-section active" id="section-dashboard">
+      <div class="section-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p class="section-subtitle">Welcome back, Rajesh. Here's your business overview.</p>
+        </div>
+        <button class="btn btn-primary ripple" id="dashboardAddBtn">
+          <i class="fas fa-plus"></i> New Customer
+        </button>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-customers" data-count="0">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statTotalCustomers">0</span>
+            <span class="stat-label">Total Customers</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+        </div>
+        <div class="stat-card stat-active" data-count="0">
+          <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statActiveCustomers">0</span>
+            <span class="stat-label">Active Clients</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 8%</div>
+        </div>
+        <div class="stat-card stat-leads" data-count="0">
+          <div class="stat-icon"><i class="fas fa-user-plus"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statNewLeads">0</span>
+            <span class="stat-label">New Leads</span>
+          </div>
+          <div class="stat-trend down"><i class="fas fa-arrow-down"></i> 3%</div>
+        </div>
+        <div class="stat-card stat-revenue" data-count="0">
+          <div class="stat-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statRevenue">0</span>
+            <span class="stat-label">Total Revenue</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 24%</div>
+        </div>
+        <div class="stat-card stat-followups" data-count="0">
+          <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statFollowups">0</span>
+            <span class="stat-label">Follow-ups Due</span>
+          </div>
+          <div class="stat-trend neutral"><i class="fas fa-minus"></i> 0%</div>
+        </div>
+        <div class="stat-card stat-satisfaction" data-count="0">
+          <div class="stat-icon"><i class="fas fa-face-smile"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statSatisfaction">0%</span>
+            <span class="stat-label">Satisfaction</span>
+          </div>
+          <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 5%</div>
+        </div>
+      </div>
+
+      <!-- Quick Charts Row -->
+      <div class="dashboard-charts">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Revenue Overview</h3>
+            <span class="chart-period">FY 2025-26</span>
+          </div>
+          <div class="chart-wrap"><canvas id="dashRevenueChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Customer Distribution</h3>
+          </div>
+          <div class="chart-wrap"><canvas id="dashDistributionChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="recent-activity card">
+        <div class="chart-card-header">
+          <h3>Recent Activity</h3>
+          <span class="chart-period" id="activityCount">0 events</span>
+        </div>
+        <div class="activity-list" id="activityList">
+          <p class="empty-state">No recent activity. Add customers to get started!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CUSTOMERS SECTION ===== -->
+    <section class="content-section" id="section-customers">
+      <div class="section-header">
+        <div>
+          <h1>Customers</h1>
+          <p class="section-subtitle">Manage your customer relationships.</p>
+        </div>
+        <button class="btn btn-primary ripple" id="addCustomerBtn">
+          <i class="fas fa-plus"></i> Add Customer
+        </button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <div class="search-filter-group">
+            <div class="search-box table-search">
+              <i class="fas fa-search"></i>
+              <input type="text" id="tableSearch" placeholder="Search by name, email, company..." autocomplete="off" />
+            </div>
+            <div class="filter-group">
+              <select id="statusFilter" class="filter-select">
+                <option value="">All Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Lead">Lead</option>
+                <option value="Prospect">Prospect</option>
+              </select>
+              <select id="sortFilter" class="filter-select">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name-asc">Name A-Z</option>
+                <option value="name-desc">Name Z-A</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <span class="result-count" id="resultCount">0 customers</span>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <table class="data-table" id="customerTable">
+          <thead>
+            <tr>
+              <th class="th-check"><input type="checkbox" id="selectAll" aria-label="Select all" /></th>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Last Contact</th>
+              <th>Follow-up</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody">
+          </tbody>
+        </table>
+        <div class="empty-table" id="emptyTable">
+          <i class="fas fa-address-book"></i>
+          <p>No customers found</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination"></div>
+    </section>
+
+    <!-- ===== ANALYTICS SECTION ===== -->
+    <section class="content-section" id="section-analytics">
+      <div class="section-header">
+        <div>
+          <h1>Analytics</h1>
+          <p class="section-subtitle">Data-driven insights for your business.</p>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div class="chart-card large">
+          <div class="chart-card-header"><h3>Customer Growth</h3></div>
+          <div class="chart-wrap"><canvas id="customerGrowthChart"></canvas></div>
+        </div>
+        <div class="chart-card large">
+          <div class="chart-card-header"><h3>Revenue vs Expenses</h3></div>
+          <div class="chart-wrap"><canvas id="revenueAnalyticsChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><h3>Lead Conversion</h3></div>
+          <div class="chart-wrap"><canvas id="leadConversionChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><h3>Customer Satisfaction</h3></div>
+          <div class="chart-wrap"><canvas id="satisfactionChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><h3>Top Companies</h3></div>
+          <div class="chart-wrap"><canvas id="topCompaniesChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><h3>Status Breakdown</h3></div>
+          <div class="chart-wrap"><canvas id="statusBreakdownChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CUSTOMER PROFILE SECTION ===== -->
+    <section class="content-section" id="section-profile">
+      <div class="section-header">
+        <div>
+          <h1>Customer Profile</h1>
+          <p class="section-subtitle" id="profileSubtitle">Select a customer to view their full profile.</p>
+        </div>
+      </div>
+      <div class="profile-placeholder" id="profilePlaceholder">
+        <i class="fas fa-user-circle"></i>
+        <p>No customer selected yet.</p>
+        <button class="btn btn-primary ripple" onclick="CRMApp.navigateTo('customers')">
+          <i class="fas fa-arrow-left"></i> Browse Customers
+        </button>
+      </div>
+      <div class="profile-container" id="profileContainer" style="display:none;">
+        <div class="profile-header">
+          <div class="profile-avatar-section">
+            <img id="profileAvatar" src="" alt="Customer" class="profile-avatar" />
+            <div>
+              <h2 id="profileName"></h2>
+              <span class="status-badge" id="profileStatus"></span>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn btn-outline ripple" id="profileEditBtn"><i class="fas fa-pen"></i> Edit</button>
+            <button class="btn btn-outline ripple" id="profileFollowupBtn"><i class="fas fa-calendar-plus"></i> Schedule Follow-up</button>
+          </div>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-info-card card">
+            <h3>Contact Information</h3>
+            <div class="info-grid">
+              <div class="info-item"><label>Email</label><span id="profileEmail"></span></div>
+              <div class="info-item"><label>Phone</label><span id="profilePhone"></span></div>
+              <div class="info-item"><label>Company</label><span id="profileCompany"></span></div>
+              <div class="info-item"><label>Customer ID</label><span id="profileId"></span></div>
+              <div class="info-item"><label>Last Contact</label><span id="profileLastContact"></span></div>
+              <div class="info-item"><label>Next Follow-up</label><span id="profileNextFollowup"></span></div>
+            </div>
+          </div>
+          <div class="profile-info-card card">
+            <h3>Purchase History</h3>
+            <div class="purchase-list" id="profilePurchases">
+              <p class="empty-state">No purchases recorded.</p>
+            </div>
+          </div>
+          <div class="profile-info-card card full-width">
+            <h3>Interaction History</h3>
+            <div class="interaction-list" id="profileInteractions">
+              <p class="empty-state">No interactions recorded.</p>
+            </div>
+          </div>
+          <div class="profile-info-card card">
+            <h3>Notes</h3>
+            <div id="profileNotes" class="notes-area">
+              <p class="empty-state">No notes yet.</p>
+            </div>
+            <div class="note-input-group" id="noteInputGroup">
+              <textarea id="newNoteText" placeholder="Type a note about this customer..." rows="3"></textarea>
+              <button class="btn btn-primary btn-sm ripple" id="addNoteBtn"><i class="fas fa-plus"></i> Add Note</button>
+            </div>
+          </div>
+          <div class="profile-info-card card">
+            <h3>Follow-up Reminders</h3>
+            <div class="followup-list" id="profileFollowups">
+              <p class="empty-state">No follow-up reminders.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS SECTION ===== -->
+    <section class="content-section" id="section-settings">
+      <div class="section-header">
+        <div>
+          <h1>Settings</h1>
+          <p class="section-subtitle">Configure your workspace preferences.</p>
+        </div>
+      </div>
+      <div class="settings-container">
+        <div class="settings-card card">
+          <h3>Appearance</h3>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Dark Mode</span>
+              <span class="setting-desc">Switch between light and dark theme</span>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="darkModeToggle" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-card card">
+          <h3>Data Management</h3>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Export Data</span>
+              <span class="setting-desc">Download all customer records as JSON</span>
+            </div>
+            <button class="btn btn-outline ripple" id="exportDataBtn"><i class="fas fa-download"></i> Export</button>
+          </div>
+          <div class="setting-item">
+            <div class="setting-info">
+              <span class="setting-label">Load Sample Data</span>
+              <span class="setting-desc">Populate with Indian sample customers for testing</span>
+            </div>
+            <button class="btn btn-outline ripple" id="importDataBtn"><i class="fas fa-database"></i> Load</button>
+          </div>
+          <div class="setting-item danger">
+            <div class="setting-info">
+              <span class="setting-label">Clear All Data</span>
+              <span class="setting-desc">Permanently delete all records from this browser</span>
+            </div>
+            <button class="btn btn-danger ripple" id="clearDataBtn"><i class="fas fa-trash"></i> Clear</button>
+          </div>
+        </div>
+        <div class="settings-card card">
+          <h3>Keyboard Shortcuts</h3>
+          <div class="shortcuts-list">
+            <div class="shortcut-row"><span>Global Search</span><kbd>Ctrl + K</kbd></div>
+            <div class="shortcut-row"><span>Toggle Dark Mode</span><kbd>Ctrl + D</kbd></div>
+            <div class="shortcut-row"><span>New Customer</span><kbd>Ctrl + N</kbd></div>
+            <div class="shortcut-row"><span>Close Modal</span><kbd>Esc</kbd></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================== MODALS ======================== -->
+
+  <!-- Add / Edit Customer Modal -->
+  <div class="modal-overlay" id="customerModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Customer</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="customerForm" novalidate>
+          <input type="hidden" id="formCustomerId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formFirstName">First Name <span class="required">*</span></label>
+              <input type="text" id="formFirstName" placeholder="e.g. Priya" required />
+              <span class="form-error" id="errorFirstName"></span>
+            </div>
+            <div class="form-group">
+              <label for="formLastName">Last Name <span class="required">*</span></label>
+              <input type="text" id="formLastName" placeholder="e.g. Sharma" required />
+              <span class="form-error" id="errorLastName"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formEmail">Email <span class="required">*</span></label>
+              <input type="email" id="formEmail" placeholder="priya@company.in" required />
+              <span class="form-error" id="errorEmail"></span>
+            </div>
+            <div class="form-group">
+              <label for="formPhone">Phone <span class="required">*</span></label>
+              <input type="tel" id="formPhone" placeholder="+91 98765 43210" required />
+              <span class="form-error" id="errorPhone"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formCompany">Company</label>
+              <input type="text" id="formCompany" placeholder="e.g. Tata Consultancy" />
+            </div>
+            <div class="form-group">
+              <label for="formStatus">Status <span class="required">*</span></label>
+              <select id="formStatus" required>
+                <option value="">Select Status</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Lead">Lead</option>
+                <option value="Prospect">Prospect</option>
+              </select>
+              <span class="form-error" id="errorStatus"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formLastContact">Last Contact</label>
+              <input type="date" id="formLastContact" />
+            </div>
+            <div class="form-group">
+              <label for="formNextFollowup">Next Follow-up</label>
+              <input type="date" id="formNextFollowup" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="formRevenue">Revenue (INR)</label>
+            <input type="number" id="formRevenue" min="0" step="100" placeholder="e.g. 150000" />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-primary ripple" id="modalSaveBtn"><i class="fas fa-check"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Confirm Deletion</h2>
+        <button class="modal-close" id="deleteModalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="delete-warning">
+          <i class="fas fa-triangle-exclamation"></i>
+          <p>Delete <strong id="deleteCustomerName"></strong>?</p>
+          <span>This cannot be undone.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="deleteCancelBtn">Cancel</button>
+        <button class="btn btn-danger ripple" id="deleteConfirmBtn"><i class="fas fa-trash"></i> Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Customer Details Modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2>Customer Details</h2>
+        <button class="modal-close" id="viewModalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="viewModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="viewCloseBtn">Close</button>
+        <button class="btn btn-primary ripple" id="viewEditBtn"><i class="fas fa-pen"></i> Edit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Follow-up Modal -->
+  <div class="modal-overlay" id="followupModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Schedule Follow-up</h2>
+        <button class="modal-close" id="followupModalClose" aria-label="Close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="followupForm" novalidate>
+          <input type="hidden" id="followupCustomerId" />
+          <div class="form-group">
+            <label for="followupDate">Date <span class="required">*</span></label>
+            <input type="date" id="followupDate" required />
+          </div>
+          <div class="form-group">
+            <label for="followupNote">Reminder Note</label>
+            <textarea id="followupNote" rows="3" placeholder="What should be discussed..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="followupCancelBtn">Cancel</button>
+        <button class="btn btn-primary ripple" id="followupSaveBtn"><i class="fas fa-check"></i> Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Panel -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-panel-header">
+      <h3>Notifications</h3>
+      <button class="notif-clear-btn" id="notifClearBtn">Clear all</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
